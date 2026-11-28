@@ -1,0 +1,60 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.label {
+  font-size: var(--text-label);
+  line-height: var(--text-label-lh);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  min-height: var(--field-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+}
+
+.box:focus-within {
+  border-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 1px var(--color-focus-ring);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--field-height) - 2px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: var(--text-base);
+  line-height: var(--text-base-lh);
+}
+
+.input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.toggle {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 0 0 var(--space-sm);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-brand);
+  font-size: var(--text-label);
+  line-height: var(--text-label-lh);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
