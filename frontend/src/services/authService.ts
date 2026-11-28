@@ -11,3 +11,14 @@ export async function getCurrentSession(): Promise<Session | null> {
     throw error
   }
 }
+
+export async function login(
+  correo: string,
+  contrasena: string,
+): Promise<Session> {
+  await getCurrentSession()
+  return request<Session>('/auth/login', {
+    method: 'POST',
+    body: { correo, contrasena },
+  })
+}
