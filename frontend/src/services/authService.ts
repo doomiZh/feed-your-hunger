@@ -26,3 +26,7 @@ export async function login(
 export async function logout(): Promise<void> {
   await request<void>('/auth/logout', { method: 'POST' })
 }
+
+export async function renewSession(): Promise<void> {
+  await request<void>('/auth/renew', { method: 'POST' })
+}
