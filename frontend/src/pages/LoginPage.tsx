@@ -106,7 +106,7 @@ export default function LoginPage() {
             />
           </div>
 
-          <Link to="/recuperar-contrasena" className={styles.forgot}>
+          <Link to="/forgot-password" className={styles.forgot}>
             ¿Olvidaste tu contraseña?
           </Link>
 
@@ -115,7 +115,7 @@ export default function LoginPage() {
           </Button>
 
           <p className={styles.register}>
-            ¿No tienes cuenta? <Link to="/registro">Crear cuenta</Link>
+            ¿No tienes cuenta? <Link to="/register">Crear cuenta</Link>
           </p>
         </form>
       </main>
