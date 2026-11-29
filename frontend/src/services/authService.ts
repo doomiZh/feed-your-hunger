@@ -22,3 +22,7 @@ export async function login(
     body: { correo, contrasena },
   })
 }
+
+export async function logout(): Promise<void> {
+  await request<void>('/auth/logout', { method: 'POST' })
+}
