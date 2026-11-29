@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import LogoutButton from '../components/LogoutButton.tsx'
 import { useSession } from '../hooks/useSession.ts'
 
 function HomePage() {
@@ -15,9 +16,12 @@ function HomePage() {
         </p>
       )}
       {status === 'ready' && session !== null && (
-        <p>
-          Sesión iniciada: {session.correo} ({session.rol})
-        </p>
+        <>
+          <p>
+            Sesión iniciada: {session.correo} ({session.rol})
+          </p>
+          <LogoutButton />
+        </>
       )}
     </>
   )
