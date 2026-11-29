@@ -28,7 +28,7 @@ function LogoutButton() {
       setState({ status: 'error', message })
       return
     }
-    await navigate('/', { replace: true })
+    await navigate('/', { replace: true, flushSync: true })
     setSession(null)
   }
 
