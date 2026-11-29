@@ -1,10 +1,16 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, Navigate, useSearchParams } from 'react-router'
 import logoUrl from '../assets/logo/fyh-horizontal.svg'
 import Alert from '../components/Alert.tsx'
 import Button from '../components/Button.tsx'
 import TextField from '../components/TextField.tsx'
+import { useSession } from '../hooks/useSession.ts'
+import {
+  RETURN_PARAM,
+  buildAuthPath,
+  getPostLoginPath,
+} from '../routes/paths.ts'
 import { ApiError } from '../services/apiClient.ts'
 import { login } from '../services/authService.ts'
 import styles from './LoginPage.module.css'
@@ -19,7 +25,9 @@ type FormState =
   | { status: 'rateLimited'; message: string }
 
 export default function LoginPage() {
-  const navigate = useNavigate()
+  const { session: currentSession, setSession } = useSession()
+  const [searchParams] = useSearchParams()
+  const returnPath = searchParams.get(RETURN_PARAM)
   const [correo, setCorreo] = useState('')
   const [contrasena, setContrasena] = useState('')
   const [state, setState] = useState<FormState>({ status: 'idle' })
@@ -39,8 +47,8 @@ export default function LoginPage() {
     event.preventDefault()
     setState({ status: 'loading' })
     try {
-      await login(correo, contrasena)
-      navigate('/')
+      const newSession = await login(correo, contrasena)
+      setSession(newSession)
     } catch (error) {
       if (error instanceof ApiError && error.status === TOO_MANY_REQUESTS) {
         setState({ status: 'rateLimited', message: error.message })
@@ -55,6 +63,14 @@ export default function LoginPage() {
     }
   }
 
+  if (currentSession !== null) {
+    return (
+      <Navigate to={getPostLoginPath(currentSession.rol, returnPath)} replace />
+    )
+  }
+
+  const registerPath =
+    returnPath === null ? '/register' : buildAuthPath('/register', returnPath)
   const loading = state.status === 'loading'
   const rateLimited = state.status === 'rateLimited'
 
@@ -115,7 +131,7 @@ export default function LoginPage() {
           </Button>
 
           <p className={styles.register}>
-            ¿No tienes cuenta? <Link to="/register">Crear cuenta</Link>
+            ¿No tienes cuenta? <Link to={registerPath}>Crear cuenta</Link>
           </p>
         </form>
       </main>
