@@ -1,48 +1,22 @@
-import { useEffect, useState } from 'react'
-import { getCurrentSession } from '../services/authService.ts'
-import type { Session } from '../types/auth.ts'
-
-type SessionState =
-  | { status: 'loading' }
-  | { status: 'ready'; session: Session | null }
-  | { status: 'error'; message: string }
+import { Link } from 'react-router'
+import { useSession } from '../hooks/useSession.ts'
 
 function HomePage() {
-  const [state, setState] = useState<SessionState>({ status: 'loading' })
-
-  useEffect(() => {
-    let cancelled = false
-
-    getCurrentSession()
-      .then((session) => {
-        if (!cancelled) {
-          setState({ status: 'ready', session })
-        }
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
-          const message =
-            error instanceof Error ? error.message : 'Error inesperado.'
-          setState({ status: 'error', message })
-        }
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
+  const { status, session } = useSession()
 
   return (
     <>
       <h1>Feed Your Hunger</h1>
-      {state.status === 'loading' && <p>Comprobando sesión…</p>}
-      {state.status === 'error' && <p>{state.message}</p>}
-      {state.status === 'ready' && state.session === null && (
-        <p>Sin sesión iniciada.</p>
-      )}
-      {state.status === 'ready' && state.session !== null && (
+      {status === 'loading' && <p>Comprobando sesión…</p>}
+      {status === 'error' && <p>No se puede conectar con el servidor.</p>}
+      {status === 'ready' && session === null && (
         <p>
-          Sesión iniciada: {state.session.correo} ({state.session.rol})
+          Sin sesión iniciada. <Link to="/login">Iniciar sesión</Link>
+        </p>
+      )}
+      {status === 'ready' && session !== null && (
+        <p>
+          Sesión iniciada: {session.correo} ({session.rol})
         </p>
       )}
     </>
