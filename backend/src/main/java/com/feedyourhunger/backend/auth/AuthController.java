@@ -1,5 +1,6 @@
 package com.feedyourhunger.backend.auth;
 
+import com.feedyourhunger.backend.account.UserAccount;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -20,10 +21,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService authService;
+    private final RegistrationService registrationService;
     private final SecurityContextRepository securityContextRepository;
 
-    public AuthController(AuthService authService, SecurityContextRepository securityContextRepository) {
+    public AuthController(AuthService authService,
+                          RegistrationService registrationService,
+                          SecurityContextRepository securityContextRepository) {
         this.authService = authService;
+        this.registrationService = registrationService;
         this.securityContextRepository = securityContextRepository;
     }
 
@@ -32,16 +37,18 @@ public class AuthController {
                                  HttpServletRequest httpRequest,
                                  HttpServletResponse httpResponse) {
         Authentication authentication = authService.login(request.correo(), request.contrasena());
+        startSession(authentication, httpRequest, httpResponse);
+        return authService.describe(authentication, httpRequest.getSession().getMaxInactiveInterval());
+    }
 
-        if (httpRequest.getSession(false) != null) {
-            httpRequest.changeSessionId();
-        }
-
-        SecurityContext context = SecurityContextHolder.createEmptyContext();
-        context.setAuthentication(authentication);
-        SecurityContextHolder.setContext(context);
-        securityContextRepository.saveContext(context, httpRequest, httpResponse);
-
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    public SessionResponse register(@Valid @RequestBody RegisterRequest request,
+                                    HttpServletRequest httpRequest,
+                                    HttpServletResponse httpResponse) {
+        UserAccount account = registrationService.register(request);
+        Authentication authentication = authService.authenticateByEmail(account.getEmail());
+        startSession(authentication, httpRequest, httpResponse);
         return authService.describe(authentication, httpRequest.getSession().getMaxInactiveInterval());
     }
 
@@ -53,5 +60,17 @@ public class AuthController {
     @PostMapping("/renew")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void renew() {
+    }
+
+    private void startSession(Authentication authentication,
+                              HttpServletRequest httpRequest,
+                              HttpServletResponse httpResponse) {
+        if (httpRequest.getSession(false) != null) {
+            httpRequest.changeSessionId();
+        }
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(authentication);
+        SecurityContextHolder.setContext(context);
+        securityContextRepository.saveContext(context, httpRequest, httpResponse);
     }
 }

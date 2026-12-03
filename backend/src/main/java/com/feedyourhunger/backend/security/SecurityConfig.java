@@ -61,13 +61,13 @@ public class SecurityConfig {
                                             RestAccessDeniedHandler accessDeniedHandler) throws Exception {
         http
                 .cors(Customizer.withDefaults())
-                .addFilterAfter(new RateLimitFilter(Set.of("/api/v1/auth/login"), 10, Duration.ofMinutes(1)), CorsFilter.class)
+                .addFilterAfter(new RateLimitFilter(Set.of("/api/v1/auth/login", "/api/v1/auth/register"), 10, Duration.ofMinutes(1)), CorsFilter.class)
                 .securityContext(context -> context.securityContextRepository(securityContextRepository))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")
                         .requestMatchers("/api/v1/shop/**").hasRole("COMERCIO")
                         .requestMatchers("/actuator/health/**").permitAll()
-                        .requestMatchers("/api/v1/auth/login").permitAll()
+                        .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register").permitAll()
                         .anyRequest().authenticated())
                 .logout(logout -> logout
                         .logoutUrl("/api/v1/auth/logout")

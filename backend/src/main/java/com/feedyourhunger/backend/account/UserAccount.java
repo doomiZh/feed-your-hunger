@@ -37,6 +37,12 @@ public class UserAccount {
     protected UserAccount() {
     }
 
+    public UserAccount(String email, String passwordHash, Role role) {
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.role = role;
+    }
+
     public Long getId() {
         return id;
     }

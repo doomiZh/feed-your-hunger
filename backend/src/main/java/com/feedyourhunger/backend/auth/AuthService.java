@@ -13,6 +13,8 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -24,16 +26,22 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final UserAccountRepository accounts;
     private final ShopRepository shops;
+    private final UserDetailsService userDetailsService;
 
     public AuthService(AuthenticationManager authenticationManager,
                        UserAccountRepository accounts,
-                       ShopRepository shops) {
+                       ShopRepository shops,
+                       UserDetailsService userDetailsService) {
         this.authenticationManager = authenticationManager;
         this.accounts = accounts;
         this.shops = shops;
+        this.userDetailsService = userDetailsService;
     }
 
     public Authentication login(String email, String password) {
+        if (password != null && ValidPasswordValidator.isTooLong(password)) {
+            throw new BadCredentialsException("Contraseña demasiado larga");
+        }
         String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
         accounts.findByEmail(normalizedEmail).ifPresent(this::rejectIfLocked);
         Authentication authentication;
@@ -52,6 +60,11 @@ public class AuthService {
             throw new ShopDeactivatedException();
         }
         return authentication;
+    }
+
+    public Authentication authenticateByEmail(String email) {
+        UserDetails user = userDetailsService.loadUserByUsername(email);
+        return UsernamePasswordAuthenticationToken.authenticated(user, null, user.getAuthorities());
     }
 
     public SessionResponse describe(Authentication authentication, int maxInactiveSeconds) {
