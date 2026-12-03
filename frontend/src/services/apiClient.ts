@@ -13,13 +13,17 @@ const METHODS_WITH_CSRF = ['POST', 'PUT', 'PATCH', 'DELETE']
 const UNEXPECTED_ERROR = 'Error inesperado. Inténtalo de nuevo.'
 const NETWORK_ERROR = 'No se puede conectar con el servidor.'
 
+export type FieldErrors = Record<string, string>
+
 export class ApiError extends Error {
   status: number
+  errores: FieldErrors
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, errores: FieldErrors = {}) {
     super(message)
     this.name = 'ApiError'
     this.status = status
+    this.errores = errores
   }
 }
 
@@ -36,12 +40,31 @@ function readCsrfToken(): string | null {
   return entry ? decodeURIComponent(entry.slice(CSRF_COOKIE.length + 1)) : null
 }
 
-async function readDetail(response: Response): Promise<string> {
+function toFieldErrors(value: unknown): FieldErrors {
+  if (typeof value !== 'object' || value === null) {
+    return {}
+  }
+
+  const errors: FieldErrors = {}
+  for (const [field, message] of Object.entries(value)) {
+    if (typeof message === 'string') {
+      errors[field] = message
+    }
+  }
+  return errors
+}
+
+async function readProblem(
+  response: Response,
+): Promise<{ detail: string; errores: FieldErrors }> {
   try {
-    const body: { detail?: unknown } = await response.json()
-    return typeof body.detail === 'string' ? body.detail : UNEXPECTED_ERROR
+    const body: { detail?: unknown; errores?: unknown } = await response.json()
+    return {
+      detail: typeof body.detail === 'string' ? body.detail : UNEXPECTED_ERROR,
+      errores: toFieldErrors(body.errores),
+    }
   } catch {
-    return UNEXPECTED_ERROR
+    return { detail: UNEXPECTED_ERROR, errores: {} }
   }
 }
 
@@ -77,7 +100,8 @@ export async function request<T>(
   }
 
   if (!response.ok) {
-    throw new ApiError(await readDetail(response), response.status)
+    const { detail, errores } = await readProblem(response)
+    throw new ApiError(detail, response.status, errores)
   }
 
   if (response.status === 204) {
