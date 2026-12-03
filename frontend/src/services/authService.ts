@@ -1,4 +1,4 @@
-import type { Session } from '../types/auth.ts'
+import type { RegisterData, Session } from '../types/auth.ts'
 import { ApiError, request } from './apiClient.ts'
 
 export async function getCurrentSession(): Promise<Session | null> {
@@ -20,6 +20,14 @@ export async function login(
   return request<Session>('/auth/login', {
     method: 'POST',
     body: { correo, contrasena },
+  })
+}
+
+export async function register(data: RegisterData): Promise<Session> {
+  await getCurrentSession()
+  return request<Session>('/auth/register', {
+    method: 'POST',
+    body: data,
   })
 }
 
