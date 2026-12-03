@@ -70,9 +70,9 @@
 }
 
 .hint {
-  font-size: var(--text-label);
-  line-height: var(--text-label-lh);
-  color: var(--color-text-secondary);
+  font-size: var(--text-note);
+  line-height: var(--text-note-lh);
+  color: var(--color-text-tertiary);
 }
 
 .error {
