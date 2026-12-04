@@ -1,0 +1,102 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.label {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  font-size: var(--text-label);
+  line-height: var(--text-label-lh);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+}
+
+.optional {
+  font-weight: var(--font-medium);
+  color: var(--color-text-tertiary);
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--field-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+}
+
+.box:focus-within {
+  border-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 1px var(--color-focus-ring);
+}
+
+.box:has(.select:disabled) {
+  border-color: var(--color-border-subtle);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-disabled);
+}
+
+.boxError {
+  border-width: 2px;
+  border-color: var(--status-error-fg);
+}
+
+.boxError:focus-within {
+  border-color: var(--status-error-fg);
+  box-shadow: 0 0 0 1px var(--status-error-fg);
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--field-height) - 2px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: var(--text-base-lh);
+  appearance: none;
+  cursor: pointer;
+}
+
+.select:disabled {
+  cursor: not-allowed;
+}
+
+.select:focus-visible {
+  outline: none;
+}
+
+.chevron {
+  flex: none;
+  color: currentColor;
+}
+
+.hint {
+  font-size: var(--text-note);
+  line-height: var(--text-note-lh);
+  color: var(--color-text-tertiary);
+}
+
+.error {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  font-size: var(--text-label);
+  line-height: var(--text-label-lh);
+  font-weight: var(--font-medium);
+  color: var(--status-error-fg);
+}
+
+.errorIcon {
+  flex: none;
+  margin-top: 0.125rem;
+}

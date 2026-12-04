@@ -8,3 +8,13 @@ export type Session = {
   estadoComercio: ShopStatus | null
   inactividadMaxSegundos: number
 }
+
+export type RegisterData = {
+  nombre: string
+  correo: string
+  contrasena: string
+  consentimiento: boolean
+  nacionalidadPais?: string
+  residenciaPais?: string
+  residenciaMunicipioId?: number
+}

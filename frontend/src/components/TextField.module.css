@@ -58,3 +58,34 @@
   font-weight: var(--font-semibold);
   cursor: pointer;
 }
+
+.boxError {
+  border-width: 2px;
+  border-color: var(--status-error-fg);
+}
+
+.boxError:focus-within {
+  border-color: var(--status-error-fg);
+  box-shadow: 0 0 0 1px var(--status-error-fg);
+}
+
+.hint {
+  font-size: var(--text-note);
+  line-height: var(--text-note-lh);
+  color: var(--color-text-tertiary);
+}
+
+.error {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  font-size: var(--text-label);
+  line-height: var(--text-label-lh);
+  font-weight: var(--font-medium);
+  color: var(--status-error-fg);
+}
+
+.errorIcon {
+  flex: none;
+  margin-top: 0.125rem;
+}
