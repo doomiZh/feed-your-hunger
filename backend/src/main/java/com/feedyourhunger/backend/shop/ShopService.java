@@ -1,0 +1,67 @@
+package com.feedyourhunger.backend.shop;
+
+import com.feedyourhunger.backend.account.UserAccount;
+import com.feedyourhunger.backend.account.UserAccountRepository;
+import java.util.Collection;
+import java.util.EnumSet;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class ShopService {
+
+    private static final Collection<ShopStatus> ACTIVE_TAB =
+            EnumSet.of(ShopStatus.ACTIVO, ShopStatus.SUSPENDIDO);
+    private static final Collection<ShopStatus> CLOSED_TAB = EnumSet.of(ShopStatus.BAJA);
+
+    private final ShopRepository shopRepository;
+    private final UserAccountRepository userAccountRepository;
+
+    public ShopService(ShopRepository shopRepository, UserAccountRepository userAccountRepository) {
+        this.shopRepository = shopRepository;
+        this.userAccountRepository = userAccountRepository;
+    }
+
+    @Transactional(readOnly = true)
+    public ShopListResponse list(ShopStatus estado, String buscar) {
+        Collection<ShopStatus> statuses = estado == null ? ACTIVE_TAB : EnumSet.of(estado);
+        String search = buscar == null ? "" : buscar.strip();
+
+        List<ShopSummaryResponse> shops = shopRepository
+                .findByStatusInAndNameContainingIgnoreCaseOrderByNameAsc(statuses, search)
+                .stream()
+                .map(shop -> new ShopSummaryResponse(
+                        shop.getId(),
+                        shop.getName(),
+                        shop.getAddress(),
+                        shop.getStatus(),
+                        shop.getLastInventoryUpdate(),
+                        shop.getLogoUrl()))
+                .toList();
+
+        return new ShopListResponse(shops,
+                shopRepository.countByStatusIn(ACTIVE_TAB),
+                shopRepository.countByStatusIn(CLOSED_TAB));
+    }
+
+    @Transactional(readOnly = true)
+    public ShopDetailResponse findById(Long id) {
+        Shop shop = shopRepository.findById(id).orElseThrow(() -> new ShopNotFoundException(id));
+        String email = userAccountRepository.findById(id)
+                .map(UserAccount::getEmail)
+                .orElse(null);
+        ShopLocation location = shopRepository.findLocationById(id).orElse(null);
+
+        return new ShopDetailResponse(
+                shop.getId(),
+                email,
+                shop.getName(),
+                shop.getAddress(),
+                shop.getStatus(),
+                shop.getLogoUrl(),
+                shop.getLastInventoryUpdate(),
+                location == null ? null : location.getLatitude(),
+                location == null ? null : location.getLongitude());
+    }
+}
