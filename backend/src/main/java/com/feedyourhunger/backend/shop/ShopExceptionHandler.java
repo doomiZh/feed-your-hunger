@@ -22,4 +22,9 @@ public class ShopExceptionHandler {
         problem.setProperty("errores", Map.of("correo", EMAIL_ALREADY_USED));
         return problem;
     }
+
+    @ExceptionHandler(ShopStateException.class)
+    ProblemDetail handleShopState(ShopStateException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
 }

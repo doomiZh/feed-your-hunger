@@ -57,4 +57,9 @@ public class Shop {
     public Instant getLastInventoryUpdate() {
         return lastInventoryUpdate;
     }
+
+    public void updateDetails(String name, String address) {
+        this.name = name;
+        this.address = address;
+    }
 }

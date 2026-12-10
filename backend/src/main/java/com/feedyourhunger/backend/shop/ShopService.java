@@ -1,6 +1,8 @@
 package com.feedyourhunger.backend.shop;
 
 import com.feedyourhunger.backend.account.UserAccount;
+import com.feedyourhunger.backend.geography.GeocodedAddress;
+import com.feedyourhunger.backend.geography.GeocodingClient;
 import com.feedyourhunger.backend.account.UserAccountRepository;
 import java.util.Collection;
 import java.util.EnumSet;
@@ -15,12 +17,19 @@ public class ShopService {
             EnumSet.of(ShopStatus.ACTIVO, ShopStatus.SUSPENDIDO);
     private static final Collection<ShopStatus> CLOSED_TAB = EnumSet.of(ShopStatus.BAJA);
 
+    private static final String SHOP_CLOSED =
+            "Este comercio está dado de baja y no se puede editar.";
+
     private final ShopRepository shopRepository;
     private final UserAccountRepository userAccountRepository;
+    private final GeocodingClient geocodingClient;
 
-    public ShopService(ShopRepository shopRepository, UserAccountRepository userAccountRepository) {
+    public ShopService(ShopRepository shopRepository,
+                       UserAccountRepository userAccountRepository,
+                       GeocodingClient geocodingClient) {
         this.shopRepository = shopRepository;
         this.userAccountRepository = userAccountRepository;
+        this.geocodingClient = geocodingClient;
     }
 
     @Transactional(readOnly = true)
@@ -63,5 +72,21 @@ public class ShopService {
                 shop.getLastInventoryUpdate(),
                 location == null ? null : location.getLatitude(),
                 location == null ? null : location.getLongitude());
+    }
+
+    @Transactional
+    public ShopDetailResponse update(Long id, UpdateShopRequest request) {
+        Shop shop = shopRepository.findById(id).orElseThrow(() -> new ShopNotFoundException(id));
+        if (shop.getStatus() == ShopStatus.BAJA) {
+            throw new ShopStateException(SHOP_CLOSED);
+        }
+
+        if (!request.direccion().equals(shop.getAddress())) {
+            GeocodedAddress location = geocodingClient.geocode(request.direccion());
+            shopRepository.updateLocation(id, location.latitude(), location.longitude());
+        }
+        shop.updateDetails(request.nombre(), request.direccion());
+
+        return findById(id);
     }
 }

@@ -34,4 +34,14 @@ public interface ShopRepository extends JpaRepository<Shop, Long> {
                     @Param("address") String address,
                     @Param("latitude") double latitude,
                     @Param("longitude") double longitude);
+
+    @Modifying
+    @Query(value = """
+            UPDATE comercio
+            SET ubicacion = ST_SetSRID(ST_MakePoint(:longitude, :latitude), 4326)::geography
+            WHERE id = :id
+            """, nativeQuery = true)
+    void updateLocation(@Param("id") Long id,
+                        @Param("latitude") double latitude,
+                        @Param("longitude") double longitude);
 }
