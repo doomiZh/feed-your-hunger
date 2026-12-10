@@ -4,6 +4,7 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
@@ -26,5 +27,25 @@ public class ShopExceptionHandler {
     @ExceptionHandler(ShopStateException.class)
     ProblemDetail handleShopState(ShopStateException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler(InvalidLogoException.class)
+    ProblemDetail handleInvalidLogo(InvalidLogoException exception) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
+        problem.setProperty("errores", Map.of("logo", exception.getMessage()));
+        return problem;
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    ProblemDetail handleTooLarge(MaxUploadSizeExceededException exception) {
+        String message = "Sube una imagen PNG, JPG o WebP de 2 MB como máximo.";
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, message);
+        problem.setProperty("errores", Map.of("logo", message));
+        return problem;
+    }
+
+    @ExceptionHandler(LogoStorageException.class)
+    ProblemDetail handleLogoStorage(LogoStorageException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
     }
 }

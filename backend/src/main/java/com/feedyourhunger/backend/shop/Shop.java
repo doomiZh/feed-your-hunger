@@ -66,4 +66,8 @@ public class Shop {
     public void changeStatus(ShopStatus status) {
         this.status = status;
     }
+
+    public void updateLogoUrl(String logoUrl) {
+        this.logoUrl = logoUrl;
+    }
 }

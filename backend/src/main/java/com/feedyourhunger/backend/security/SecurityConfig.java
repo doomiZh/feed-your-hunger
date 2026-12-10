@@ -70,6 +70,7 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/health/**").permitAll()
                         .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/countries", "/api/v1/countries/*/municipalities").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/img/**").permitAll()
                         .anyRequest().authenticated())
                 .logout(logout -> logout
                         .logoutUrl("/api/v1/auth/logout")
