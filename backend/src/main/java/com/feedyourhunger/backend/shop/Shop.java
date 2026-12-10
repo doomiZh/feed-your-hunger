@@ -62,4 +62,8 @@ public class Shop {
         this.name = name;
         this.address = address;
     }
+
+    public void changeStatus(ShopStatus status) {
+        this.status = status;
+    }
 }

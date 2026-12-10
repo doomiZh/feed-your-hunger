@@ -47,4 +47,19 @@ public class AdminShopController {
                                      @Valid @RequestBody UpdateShopRequest request) {
         return shopService.update(id, request);
     }
+
+    @PostMapping("/{id}/suspension")
+    public ShopDetailResponse suspend(@PathVariable Long id) {
+        return shopService.suspend(id);
+    }
+
+    @PostMapping("/{id}/reactivation")
+    public ShopDetailResponse reactivate(@PathVariable Long id) {
+        return shopService.reactivate(id);
+    }
+
+    @PostMapping("/{id}/deactivation")
+    public ShopDetailResponse deactivate(@PathVariable Long id) {
+        return shopService.deactivate(id);
+    }
 }
