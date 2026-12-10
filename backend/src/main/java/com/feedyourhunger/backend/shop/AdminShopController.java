@@ -1,9 +1,14 @@
 package com.feedyourhunger.backend.shop;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -11,9 +16,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminShopController {
 
     private final ShopService shopService;
+    private final ShopRegistrationService shopRegistrationService;
 
-    public AdminShopController(ShopService shopService) {
+    public AdminShopController(ShopService shopService,
+                               ShopRegistrationService shopRegistrationService) {
         this.shopService = shopService;
+        this.shopRegistrationService = shopRegistrationService;
     }
 
     @GetMapping
@@ -25,5 +33,11 @@ public class AdminShopController {
     @GetMapping("/{id}")
     public ShopDetailResponse detail(@PathVariable Long id) {
         return shopService.findById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ShopCreatedResponse create(@Valid @RequestBody CreateShopRequest request) {
+        return shopRegistrationService.register(request);
     }
 }
