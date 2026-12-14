@@ -108,3 +108,47 @@
     display: none;
   }
 }
+
+.accountName {
+  display: none;
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .fromTablet .logoLink {
+    margin-right: var(--space-md);
+  }
+
+  .fromTablet .desktopNav {
+    display: flex;
+    flex: 1;
+    align-self: stretch;
+    gap: var(--space-lg);
+  }
+
+  .fromTablet .desktopNav .navLink {
+    min-height: 100%;
+    border-bottom: 3px solid transparent;
+  }
+
+  .fromTablet .desktopNav .active {
+    border-bottom-color: var(--color-text-brand);
+  }
+
+  .fromTablet .desktopLogout {
+    display: block;
+    width: 10rem;
+  }
+
+  .fromTablet .menuButton,
+  .fromTablet .mobileMenu {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .accountName {
+    display: block;
+  }
+}
