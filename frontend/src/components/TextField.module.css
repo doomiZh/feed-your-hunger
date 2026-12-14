@@ -89,3 +89,18 @@
   flex: none;
   margin-top: 0.125rem;
 }
+
+.fieldDisabled .label {
+  color: var(--color-text-tertiary);
+}
+
+.fieldDisabled .box {
+  border-color: var(--color-border-decorative);
+  background: var(--color-bg-subtle);
+}
+
+.input:disabled {
+  color: var(--color-text-tertiary);
+  -webkit-text-fill-color: var(--color-text-tertiary);
+  opacity: 1;
+}
