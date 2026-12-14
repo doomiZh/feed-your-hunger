@@ -67,9 +67,11 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")
                         .requestMatchers("/api/v1/shop/**").hasRole("COMERCIO")
+                        .requestMatchers("/api/v1/client/**").hasRole("CLIENTE")
                         .requestMatchers("/actuator/health/**").permitAll()
                         .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/countries", "/api/v1/countries/*/municipalities").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/recipes", "/api/v1/recipes/countries", "/api/v1/categories").permitAll()
                         .requestMatchers(HttpMethod.GET, "/img/**").permitAll()
                         .anyRequest().authenticated())
                 .logout(logout -> logout
