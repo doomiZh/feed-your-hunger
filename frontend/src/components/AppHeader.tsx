@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import type { ReactNode } from 'react'
 import { Link, NavLink } from 'react-router'
 import logoUrl from '../assets/logo/fyh-horizontal.svg'
 import LogoutButton from './LogoutButton.tsx'
@@ -15,6 +16,8 @@ type AppHeaderProps = {
   links: HeaderLink[]
   accountName?: string | null
   expandFrom?: 'tablet' | 'desktop'
+  actions?: ReactNode
+  menuActions?: ReactNode
 }
 
 function navClass({ isActive }: { isActive: boolean }) {
@@ -27,6 +30,8 @@ export default function AppHeader({
   links,
   accountName,
   expandFrom = 'desktop',
+  actions,
+  menuActions,
 }: AppHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
@@ -51,9 +56,13 @@ export default function AppHeader({
           ))}
         </nav>
         {accountName && <p className={styles.accountName}>{accountName}</p>}
-        <div className={styles.desktopLogout}>
-          <LogoutButton variant="secondary" />
-        </div>
+        {actions === undefined ? (
+          <div className={styles.desktopLogout}>
+            <LogoutButton variant="secondary" />
+          </div>
+        ) : (
+          <div className={styles.desktopActions}>{actions}</div>
+        )}
         <button
           type="button"
           className={styles.menuButton}
@@ -86,7 +95,11 @@ export default function AppHeader({
               </NavLink>
             ))}
           </nav>
-          <LogoutButton variant="secondary" />
+          {menuActions === undefined ? (
+            <LogoutButton variant="secondary" />
+          ) : (
+            menuActions
+          )}
         </div>
       )}
     </header>
