@@ -1,4 +1,6 @@
 import { createBrowserRouter } from 'react-router'
+import AdminShopCreatePage from '../pages/AdminShopCreatePage.tsx'
+import AdminShopEditPage from '../pages/AdminShopEditPage.tsx'
 import AdminShopsPage from '../pages/AdminShopsPage.tsx'
 import HomePage from '../pages/HomePage.tsx'
 import LoginPage from '../pages/LoginPage.tsx'
@@ -20,7 +22,11 @@ const router = createBrowserRouter([
       },
       {
         element: <ProtectedRoute allowedRoles={['ADMINISTRADOR']} />,
-        children: [{ path: '/admin/shops', element: <AdminShopsPage /> }],
+        children: [
+          { path: '/admin/shops', element: <AdminShopsPage /> },
+          { path: '/admin/shops/new', element: <AdminShopCreatePage /> },
+          { path: '/admin/shops/:id', element: <AdminShopEditPage /> },
+        ],
       },
     ],
   },
