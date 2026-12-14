@@ -68,6 +68,20 @@ async function readProblem(
   }
 }
 
+function toRequestBody(body: unknown): BodyInit | undefined {
+  if (body === undefined) {
+    return undefined
+  }
+  if (body instanceof FormData) {
+    return body
+  }
+  return JSON.stringify(body)
+}
+
+export function resolveAssetUrl(path: string): string {
+  return new URL(path, API_URL).href
+}
+
 export async function request<T>(
   path: string,
   options: RequestOptions = {},
@@ -75,7 +89,9 @@ export async function request<T>(
   const method = options.method ?? 'GET'
   const headers: Record<string, string> = {}
 
-  if (options.body !== undefined) {
+  const isFormData = options.body instanceof FormData
+
+  if (options.body !== undefined && !isFormData) {
     headers['Content-Type'] = 'application/json'
   }
 
@@ -92,8 +108,7 @@ export async function request<T>(
       method,
       headers,
       credentials: 'include',
-      body:
-        options.body === undefined ? undefined : JSON.stringify(options.body),
+      body: toRequestBody(options.body),
     })
   } catch {
     throw new ApiError(NETWORK_ERROR, 0)
