@@ -8,6 +8,7 @@ type SelectFieldProps = SelectHTMLAttributes<HTMLSelectElement> & {
   optional?: boolean
   hint?: string
   error?: string
+  hideLabel?: boolean
   children: ReactNode
 }
 
@@ -37,6 +38,7 @@ export default function SelectField({
   optional = false,
   hint,
   error,
+  hideLabel = false,
   id,
   children,
   ...rest
@@ -51,7 +53,10 @@ export default function SelectField({
 
   return (
     <div className={styles.field}>
-      <label className={styles.label} htmlFor={selectId}>
+      <label
+        className={hideLabel ? styles.labelHidden : styles.label}
+        htmlFor={selectId}
+      >
         {label}
         {optional && <span className={styles.optional}>(opcional)</span>}
       </label>

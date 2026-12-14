@@ -2,7 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import AdminShopCreatePage from '../pages/AdminShopCreatePage.tsx'
 import AdminShopEditPage from '../pages/AdminShopEditPage.tsx'
 import AdminShopsPage from '../pages/AdminShopsPage.tsx'
-import HomePage from '../pages/HomePage.tsx'
+import CatalogPage from '../pages/CatalogPage.tsx'
 import LoginPage from '../pages/LoginPage.tsx'
 import RegisterPage from '../pages/RegisterPage.tsx'
 import ShopInventoryPage from '../pages/ShopInventoryPage.tsx'
@@ -13,7 +13,7 @@ const router = createBrowserRouter([
   {
     element: <RootLayout />,
     children: [
-      { path: '/', element: <HomePage /> },
+      { path: '/', element: <CatalogPage /> },
       { path: '/login', element: <LoginPage /> },
       { path: '/register', element: <RegisterPage /> },
       {
