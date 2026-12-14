@@ -1,0 +1,35 @@
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.map {
+  height: 10rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+}
+
+.pin {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--neutral-0);
+  border-radius: var(--radius-full);
+  background: var(--color-action-primary);
+  box-shadow: var(--shadow-1);
+}
+
+.attribution {
+  font-size: var(--text-note);
+  line-height: var(--text-note-lh);
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 1200px) {
+  .map {
+    height: 16.25rem;
+  }
+}

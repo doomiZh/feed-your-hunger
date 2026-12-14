@@ -28,7 +28,9 @@ export default function TextField({
     .join(' ')
 
   return (
-    <div className={styles.field}>
+    <div
+      className={`${styles.field} ${rest.disabled ? styles.fieldDisabled : ''}`}
+    >
       <label className={styles.label} htmlFor={inputId}>
         {label}
       </label>

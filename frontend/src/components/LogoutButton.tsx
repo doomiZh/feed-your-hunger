@@ -11,7 +11,12 @@ type LogoutState =
   | { status: 'loading' }
   | { status: 'error'; message: string }
 
-function LogoutButton() {
+type LogoutButtonProps = {
+  variant?: 'primary' | 'secondary'
+  className?: string
+}
+
+function LogoutButton({ variant = 'primary', className }: LogoutButtonProps) {
   const navigate = useNavigate()
   const { setSession } = useSession()
   const [state, setState] = useState<LogoutState>({ status: 'idle' })
@@ -39,6 +44,8 @@ function LogoutButton() {
       )}
       <Button
         type="button"
+        variant={variant}
+        className={className}
         loading={state.status === 'loading'}
         onClick={handleClick}
       >
