@@ -1,0 +1,9 @@
+.saved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-label);
+  line-height: var(--text-label-lh);
+  font-weight: var(--font-medium);
+  color: var(--status-success-fg);
+}

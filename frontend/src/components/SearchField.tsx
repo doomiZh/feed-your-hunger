@@ -4,15 +4,24 @@ import styles from './SearchField.module.css'
 
 type SearchFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
   label: string
+  hideLabel?: boolean
 }
 
-export default function SearchField({ label, id, ...rest }: SearchFieldProps) {
+export default function SearchField({
+  label,
+  hideLabel = false,
+  id,
+  ...rest
+}: SearchFieldProps) {
   const generatedId = useId()
   const inputId = id ?? generatedId
 
   return (
     <div className={styles.field}>
-      <label className={styles.label} htmlFor={inputId}>
+      <label
+        className={hideLabel ? styles.labelHidden : styles.label}
+        htmlFor={inputId}
+      >
         {label}
       </label>
       <div className={styles.box}>
