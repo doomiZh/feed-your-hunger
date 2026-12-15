@@ -200,7 +200,7 @@ function ClientActions({ recipe, onRated }: ActionsProps) {
   return (
     <>
       {notice && <Alert variant={notice.variant}>{notice.text}</Alert>}
-      <MapButton />
+      <MapButton recipeId={recipe.id} />
       {status?.copiaId != null ? (
         <Button type="button" variant="secondary" disabled>
           Ver en Guardados
@@ -225,11 +225,11 @@ function ClientActions({ recipe, onRated }: ActionsProps) {
   )
 }
 
-function MapButton() {
+function MapButton({ recipeId }: { recipeId: number }) {
   return (
-    <Button type="button" disabled>
+    <Link to={`/recipes/${recipeId}/map`} className={styles.mapLink}>
       Ver mapa de ingredientes
-    </Button>
+    </Link>
   )
 }
 
@@ -303,7 +303,7 @@ function RecipeContent({
                 <ClientActions recipe={recipe} onRated={onRated} />
               ) : (
                 <>
-                  <MapButton />
+                  <MapButton recipeId={recipe.id} />
                   {isVisitor && <VisitorActions />}
                 </>
               )}
