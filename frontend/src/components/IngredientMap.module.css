@@ -1,0 +1,149 @@
+.wrapper {
+  position: relative;
+  height: 100%;
+  min-height: 20rem;
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.overlay {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  left: var(--space-md);
+  z-index: 2;
+  max-width: 26rem;
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 2px solid var(--neutral-900);
+  border-radius: var(--radius-full);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font: inherit;
+  font-size: var(--text-label);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
+
+.markerComplete {
+  border-color: var(--brand-700);
+  border-radius: var(--radius-xs);
+  background: var(--color-action-primary);
+  color: var(--neutral-0);
+}
+
+.markerSelected {
+  width: 2.625rem;
+  height: 2.625rem;
+  border-width: 4px;
+  border-color: var(--neutral-900);
+  z-index: 1;
+}
+
+.marker:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.userDot {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--neutral-0);
+  border-radius: var(--radius-full);
+  background: var(--color-action-primary);
+  box-shadow: var(--shadow-1);
+}
+
+.popup {
+  position: absolute;
+  z-index: 3;
+  width: 300px;
+}
+
+.legend {
+  position: absolute;
+  bottom: 3.25rem;
+  left: var(--space-md);
+  z-index: 1;
+  display: none;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-2);
+  margin: 0;
+  font-size: var(--text-note);
+  line-height: var(--text-note-lh);
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.legendUser,
+.legendShop,
+.legendComplete {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+}
+
+.legendUser {
+  border-radius: var(--radius-full);
+  background: var(--color-action-primary);
+}
+
+.legendShop {
+  border: 2px solid var(--neutral-900);
+  border-radius: var(--radius-full);
+  background: var(--neutral-0);
+}
+
+.legendComplete {
+  border-radius: 2px;
+  background: var(--color-action-primary);
+}
+
+.attribution {
+  position: absolute;
+  margin: 0;
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 1;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-text-secondary);
+  font-size: var(--text-note);
+  line-height: var(--text-note-lh);
+}
+
+@media (min-width: 768px) {
+  .legend {
+    display: flex;
+  }
+}

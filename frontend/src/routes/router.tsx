@@ -3,6 +3,7 @@ import AdminShopCreatePage from '../pages/AdminShopCreatePage.tsx'
 import AdminShopEditPage from '../pages/AdminShopEditPage.tsx'
 import AdminShopsPage from '../pages/AdminShopsPage.tsx'
 import CatalogPage from '../pages/CatalogPage.tsx'
+import IngredientMapPage from '../pages/IngredientMapPage.tsx'
 import LoginPage from '../pages/LoginPage.tsx'
 import RecipeDetailPage from '../pages/RecipeDetailPage.tsx'
 import RegisterPage from '../pages/RegisterPage.tsx'
@@ -16,6 +17,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <CatalogPage /> },
       { path: '/recipes/:id', element: <RecipeDetailPage /> },
+      { path: '/recipes/:id/map', element: <IngredientMapPage /> },
       { path: '/login', element: <LoginPage /> },
       { path: '/register', element: <RegisterPage /> },
       {

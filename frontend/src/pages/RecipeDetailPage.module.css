@@ -351,3 +351,21 @@
     align-self: flex-start;
   }
 }
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--field-height);
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-sm);
+  background: var(--color-action-primary);
+  color: var(--color-text-on-primary);
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+}
+
+.mapLink:hover {
+  background: var(--color-action-primary-hover);
+}
