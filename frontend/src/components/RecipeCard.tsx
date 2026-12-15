@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { resolveAssetUrl } from '../services/apiClient.ts'
 import type { RecipeCard as RecipeCardData } from '../types/catalog.ts'
 import { formatCost, formatRating } from '../utils/catalogFormat.ts'
@@ -6,6 +7,7 @@ import styles from './RecipeCard.module.css'
 
 type RecipeCardProps = {
   recipe: RecipeCardData
+  headingLevel?: 'h2' | 'h3'
 }
 
 function UtensilsIcon() {
@@ -77,7 +79,11 @@ function ClockIcon() {
   )
 }
 
-export default function RecipeCard({ recipe }: RecipeCardProps) {
+export default function RecipeCard({
+  recipe,
+  headingLevel = 'h2',
+}: RecipeCardProps) {
+  const Heading = headingLevel
   const [imageFailed, setImageFailed] = useState(false)
   const showImage = recipe.imagenUrl !== null && !imageFailed
   const rating = recipe.valoracionPromedio
@@ -98,7 +104,11 @@ export default function RecipeCard({ recipe }: RecipeCardProps) {
         )}
       </div>
       <div className={styles.body}>
-        <h2 className={styles.name}>{recipe.nombre}</h2>
+        <Heading className={styles.name}>
+          <Link to={`/recipes/${recipe.id}`} className={styles.link}>
+            {recipe.nombre}
+          </Link>
+        </Heading>
         {recipe.descripcionCorta && (
           <p className={styles.description}>{recipe.descripcionCorta}</p>
         )}
