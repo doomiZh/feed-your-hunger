@@ -63,6 +63,7 @@ public class SecurityConfig {
         http
                 .cors(Customizer.withDefaults())
                 .addFilterAfter(new RateLimitFilter(Set.of("/api/v1/auth/login", "/api/v1/auth/register"), 10, Duration.ofMinutes(1)), CorsFilter.class)
+                .addFilterAfter(new RateLimitFilter(Set.of("/api/v1/locations/search"), 10, Duration.ofMinutes(1)), CorsFilter.class)
                 .securityContext(context -> context.securityContextRepository(securityContextRepository))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")
@@ -70,8 +71,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/client/**").hasRole("CLIENTE")
                         .requestMatchers("/actuator/health/**").permitAll()
                         .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/locations/search").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/countries", "/api/v1/countries/*/municipalities").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/recipes", "/api/v1/recipes/*", "/api/v1/categories").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/recipes", "/api/v1/recipes/*", "/api/v1/recipes/*/shops", "/api/v1/categories").permitAll()
                         .requestMatchers(HttpMethod.GET, "/img/**").permitAll()
                         .anyRequest().authenticated())
                 .logout(logout -> logout
