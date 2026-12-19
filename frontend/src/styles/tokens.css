@@ -58,6 +58,11 @@
   --color-bg-surface: var(--neutral-0);
   --color-bg-subtle: var(--neutral-100);
   --color-bg-brand-subtle: var(--brand-50);
+
+  --color-offer-bg: var(--accent-500);
+  --color-offer-text: var(--neutral-900);
+  --color-offer-soft-bg: var(--accent-100);
+  --color-offer-soft-text: var(--neutral-900);
   --color-text-primary: var(--neutral-900);
   --color-text-secondary: var(--neutral-700);
   --color-text-tertiary: var(--neutral-600);
