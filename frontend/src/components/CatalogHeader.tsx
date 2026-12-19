@@ -6,7 +6,10 @@ import AppHeader from './AppHeader.tsx'
 import ShopHeader from './ShopHeader.tsx'
 import styles from './CatalogHeader.module.css'
 
-const CATALOG_LINKS = [{ to: '/', label: 'Catálogo' }]
+const CATALOG_LINKS = [
+  { to: '/', label: 'Catálogo' },
+  { to: '/offers', label: 'Ofertas' },
+]
 
 export default function CatalogHeader() {
   const { session } = useSession()
