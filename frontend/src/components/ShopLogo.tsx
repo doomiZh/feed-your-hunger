@@ -3,7 +3,7 @@ import styles from './ShopLogo.module.css'
 
 type ShopLogoProps = {
   src: string | null
-  size?: 'small' | 'large'
+  size?: 'tiny' | 'small' | 'large'
 }
 
 export default function ShopLogo({ src, size = 'small' }: ShopLogoProps) {
