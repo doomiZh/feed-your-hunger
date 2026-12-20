@@ -17,6 +17,11 @@
   height: 2.5rem;
 }
 
+.medium {
+  width: 3rem;
+  height: 3rem;
+}
+
 .large {
   width: 4rem;
   height: 4rem;
