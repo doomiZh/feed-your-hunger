@@ -27,6 +27,13 @@ public class OfferService {
         return new OfferPageResponse(offers, sort, total, page, PAGE_SIZE);
     }
 
+    @Transactional(readOnly = true)
+    public OfferDetailResponse detail(Long id, String clientEmail) {
+        OfferDetailResponse offer = offerRepository.findVisibleDetail(id)
+                .orElseThrow(() -> new OfferNotFoundException(id));
+        return offer.withRecipes(offerRepository.findRecommendedRecipes(offer.ingrediente().id(), clientEmail));
+    }
+
     @Transactional
     public int expireOutdatedOffers() {
         return offerRepository.expireOutdated();
