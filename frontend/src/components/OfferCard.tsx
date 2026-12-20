@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { resolveAssetUrl } from '../services/apiClient.ts'
 import type { OfferCard as OfferCardData } from '../types/offer.ts'
 import {
@@ -83,7 +84,11 @@ export default function OfferCard({ offer }: OfferCardProps) {
       </div>
       <div className={styles.body}>
         <span className={styles.badge}>Oferta</span>
-        <h2 className={styles.name}>{offer.ingrediente.nombre}</h2>
+        <h2 className={styles.name}>
+          <Link to={`/offers/${offer.id}`} className={styles.link}>
+            {offer.ingrediente.nombre}
+          </Link>
+        </h2>
         <p className={styles.price}>
           <span className={styles.amount}>
             {formatOfferPrice(offer.precioOfertado)}
