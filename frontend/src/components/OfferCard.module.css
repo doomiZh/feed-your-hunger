@@ -1,4 +1,5 @@
 .card {
+  position: relative;
   display: flex;
   gap: var(--space-md);
   height: 100%;
@@ -52,6 +53,31 @@
   line-height: var(--text-base-lh);
   font-weight: var(--font-semibold);
   overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.card:hover .link {
+  text-decoration: underline;
 }
 
 .price {
